@@ -45,6 +45,12 @@ test("uses a blue palette and a full-width WhatsApp container", () => {
   assert.match(styles, /\.app-shell\s*\{[^}]*\bwidth:\s*100%;/);
 });
 
+test("fills the viewport and lets the conversation list use remaining height", () => {
+  const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
+  assert.match(styles, /\.app-shell\s*\{[^}]*height:\s*100vh;[^}]*height:\s*100dvh;/);
+  assert.match(styles, /\.conversation-list\s*\{[^}]*flex:\s*1;[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;/);
+});
+
 test("avoids green remnants and horizontal overflow on narrow viewports", () => {
   const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
   assert.doesNotMatch(styles, /#f7fbf9|#23392d18/i);
