@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 const { sendMessage, focusSelectedConversation, focusAfterConversationSelection } = require("../app.js");
 
 test("adds a non-empty message without removing chat history", () => {
@@ -35,4 +36,18 @@ test("keeps focus on the selected conversation on wider screens", () => {
   const list = { querySelector: () => ({ focus: () => { focused = true; } }) };
   focusAfterConversationSelection(list, {}, false);
   assert.equal(focused, true);
+});
+
+test("uses a blue palette and a full-width WhatsApp container", () => {
+  const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
+  assert.match(styles, /--brand-primary:\s*#1769aa;/);
+  assert.doesNotMatch(styles, /--green\b/);
+  assert.match(styles, /\.app-shell\s*\{[^}]*\bwidth:\s*100%;/);
+});
+
+test("avoids green remnants and horizontal overflow on narrow viewports", () => {
+  const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
+  assert.doesNotMatch(styles, /#f7fbf9|#23392d18/i);
+  assert.match(styles, /\.composer\s*\{[^}]*background:\s*#f7faff;/);
+  assert.doesNotMatch(styles, /min-width:\s*320px/);
 });
