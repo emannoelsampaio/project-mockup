@@ -22,12 +22,12 @@
 body { margin: 0; background: #dfe7f0; color: var(--ink); }
 button, textarea { font: inherit; }
 button { cursor: pointer; }
-.app-shell { display: grid; grid-template-columns: 350px minmax(0, 1fr); width: 100%; height: min(820px, 100vh); min-height: 520px; margin: auto; background: white; box-shadow: var(--shadow); }
+.app-shell { display: grid; grid-template-columns: 350px minmax(0, 1fr); width: 100%; height: 100vh; height: 100dvh; min-height: 0; margin: auto; background: white; box-shadow: var(--shadow); }
 .sidebar { display: flex; min-width: 0; flex-direction: column; border-right: 1px solid var(--line); }
 .sidebar-header { padding: 22px 20px 14px; background: var(--brand-primary); color: white; }
 .eyebrow { margin: 0 0 4px; font-size: .75rem; opacity: .8; }
 .sidebar-header h1 { margin: 0; font-size: 1.45rem; }
-.conversation-list { overflow-y: auto; }
+.conversation-list { flex: 1; min-height: 0; overflow-y: auto; }
 .conversation { display: flex; width: 100%; gap: 12px; align-items: center; padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line); background: white; text-align: left; color: inherit; }
 .conversation:hover, .conversation[aria-current="true"] { background: #eff5fb; }
 .avatar { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; border-radius: 50%; background: #d6e7f5; color: #155a91; font-weight: 700; }
@@ -55,7 +55,7 @@ button { cursor: pointer; }
 .send-button:hover { background: #12548a; }
 .send-button:focus-visible, .conversation:focus-visible, .back-button:focus-visible { outline: 3px solid #e8ad41; outline-offset: 2px; }
 @media (max-width: 700px) {
-  .app-shell { position: relative; display: block; height: 100vh; min-height: 0; }
+  .app-shell { position: relative; display: block; min-height: 0; }
   .sidebar, .chat-panel { width: 100%; height: 100%; }
   .chat-panel { display: none; }
   .app-shell.mobile-chat-open .sidebar { display: none; }
