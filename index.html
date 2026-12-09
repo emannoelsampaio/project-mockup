@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversas — WhatsApp</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell" id="app-shell">
+    <aside class="sidebar" aria-label="Conversas">
+      <header class="sidebar-header">
+        <p class="eyebrow">Demonstração local</p>
+        <h1>WhatsApp</h1>
+      </header>
+      <nav class="conversation-list" id="conversation-list" aria-label="Lista de conversas"></nav>
+    </aside>
+    <section class="chat-panel" aria-label="Chat">
+      <header class="chat-header">
+        <button class="back-button" id="back-button" type="button" aria-label="Voltar para conversas"><span aria-hidden="true">←</span></button>
+        <span class="avatar" id="chat-avatar" aria-hidden="true"></span>
+        <div class="chat-heading">
+          <h2 id="chat-name"></h2>
+          <p id="chat-status"></p>
+        </div>
+      </header>
+      <div class="messages" id="messages" role="log" aria-live="polite"></div>
+      <form class="composer" id="composer">
+        <label class="sr-only" for="message-input">Mensagem</label>
+        <textarea id="message-input" rows="1" placeholder="Digite uma mensagem" autocomplete="off"></textarea>
+        <button class="send-button" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
