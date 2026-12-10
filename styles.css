@@ -81,3 +81,25 @@ button { cursor: pointer; }
 .contact-cancel { background: #e4e9f0; color: var(--ink); }
 .contact-submit { background: var(--brand-primary); color: white; }
 .contact-add-button:focus-visible, .contact-actions button:focus-visible { outline: 3px solid #e8ad41; outline-offset: 2px; }
+.contact-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; border: 1px solid #ffffff; border-radius: 20px; background: linear-gradient(160deg, #ffffff, #f8fbff); box-shadow: 0 24px 80px #17314a40; }
+.contact-dialog::backdrop { background: #14283bb3; backdrop-filter: blur(5px); }
+.contact-form { gap: 16px; }
+.contact-form > header { padding-bottom: 4px; }
+.contact-dialog h2 { color: #173c60; font-size: 1.5rem; letter-spacing: -.025em; }
+.contact-dialog label { gap: 8px; color: #344b63; font-size: .92rem; }
+.contact-dialog input { padding: 13px 14px; border-radius: 12px; background: #f8fafc; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+.contact-dialog input:hover { border-color: #b7c8d9; }
+.contact-dialog input:focus-visible { border-color: var(--brand-primary); outline: 3px solid #1769aa24; background: white; }
+.contact-actions { padding-top: 4px; }
+.contact-actions button { min-height: 44px; padding: 11px 18px; transition: background .15s ease, box-shadow .15s ease, transform .15s ease; }
+.contact-cancel:hover { background: #d7e0e9; }
+.contact-submit { box-shadow: 0 4px 12px #1769aa30; }
+.contact-submit:hover { background: #12548a; box-shadow: 0 6px 16px #1769aa40; transform: translateY(-1px); }
+.contact-dialog input:focus-visible, .contact-actions button:focus-visible { outline-offset: 2px; }
+@media (max-width: 480px) {
+  .contact-dialog { padding: 20px; border-radius: 18px; }
+  .contact-form { gap: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-dialog input, .contact-actions button { transition: none; }
+}
