@@ -1,18 +1,12 @@
 const conversations = [
   { id: "maya", name: "Maya Costa", status: "online", messages: [
     { text: "Oi! Como foi o seu dia?", direction: "received", time: "14:20" },
-    { text: "Foi ótimo, obrigado 😊", direction: "sent", time: "14:22" }
+    { text: "Foi ótimo, obrigado 😄", direction: "sent", time: "14:22" }
   ] },
-  { id: "equipe", name: "Equipe de projeto", status: "3 participantes", listTime: "13:45", messages: [
-    { text: "A apresentação ficou pronta.", direction: "received", time: "13:45" },
-    { text: "Vou revisar agora.", direction: "sent", time: "13:51" }
-  ] },
-  { id: "leo", name: "Leo Martins", status: "visto por último hoje às 12:08", listStatus: "OnLine", messages: [
-    { text: "Vamos tomar um café esta semana?", direction: "received", time: "12:04" },
-    { text: "Combinado! ☕", direction: "sent", time: "12:08" }
-  ] }
+  { id: "equipe", name: "Equipe de projeto", listTime: "13:45" },
+  { id: "leo", name: "Leo Martins" }
 ];
-let selectedConversationId = conversations[0].id;
+const selectedConversationId = conversations[0].id;
 
 if (typeof document !== "undefined") {
   const list = document.getElementById("conversation-list");
@@ -32,6 +26,7 @@ if (typeof document !== "undefined") {
       button.type = "button";
       button.className = "conversation";
       button.setAttribute("aria-current", String(conversation.id === selectedConversationId));
+      button.disabled = conversation.id !== selectedConversationId;
       const avatar = document.createElement("span");
       avatar.className = "avatar";
       avatar.textContent = initials(conversation.name);
@@ -40,19 +35,19 @@ if (typeof document !== "undefined") {
       const name = document.createElement("strong");
       name.textContent = conversation.name;
       const preview = document.createElement("span");
-      preview.textContent = conversation.messages.at(-1)?.text ?? "";
+      preview.textContent = conversation.messages?.at(-1)?.text ?? "";
       const meta = document.createElement("span");
       meta.className = "conversation-meta";
       const timestamp = document.createElement("time");
-      timestamp.textContent = conversation.listStatus ?? conversation.listTime ?? conversation.messages.at(-1)?.time ?? conversation.status;
-      if (conversation.listStatus) timestamp.className = "online-status";
-      meta.append(preview, timestamp);
+      const timestampText = conversation.listStatus ?? conversation.listTime ?? conversation.messages?.at(-1)?.time ?? conversation.status;
+      meta.append(preview);
+      if (timestampText) {
+        timestamp.textContent = timestampText;
+        if (conversation.listStatus) timestamp.className = "online-status";
+        meta.append(timestamp);
+      }
       copy.append(name, meta);
       button.append(avatar, copy);
-      button.addEventListener("click", () => {
-        selectedConversationId = conversation.id;
-        render();
-      });
       list.append(button);
     });
   }
