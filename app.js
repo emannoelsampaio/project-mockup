@@ -3,84 +3,23 @@ const conversations = [
     { text: "Oi! Como foi o seu dia?", direction: "received", time: "14:20" },
     { text: "Foi ótimo, obrigado 😊", direction: "sent", time: "14:22" }
   ] },
-  { id: "equipe", name: "Equipe de projeto", status: "3 participantes", messages: [
+  { id: "equipe", name: "Equipe de projeto", status: "3 participantes", listTime: "13:45", messages: [
     { text: "A apresentação ficou pronta.", direction: "received", time: "13:45" },
     { text: "Vou revisar agora.", direction: "sent", time: "13:51" }
   ] },
-  { id: "leo", name: "Leo Martins", status: "visto por último hoje às 12:08", messages: [
+  { id: "leo", name: "Leo Martins", status: "visto por último hoje às 12:08", listStatus: "OnLine", messages: [
     { text: "Vamos tomar um café esta semana?", direction: "received", time: "12:04" },
     { text: "Combinado! ☕", direction: "sent", time: "12:08" }
   ] }
 ];
 let selectedConversationId = conversations[0].id;
 
-let nextContactId = 1;
-
-function addContact(items, values) {
-  const name = values.name.trim();
-  const phone = values.phone.trim();
-  const email = values.email.trim();
-  if (!name || !phone || !email) return null;
-  let id;
-  do {
-    id = `contact-${nextContactId++}`;
-  } while (items.some((item) => item.id === id));
-  const contact = {
-    id,
-    name,
-    phone,
-    email,
-    status: "novo contato",
-    messages: []
-  };
-  items.push(contact);
-  return contact;
-}
-
-function sendMessage(items, conversationId, text) {
-  const value = text.trim();
-  const conversation = items.find((item) => item.id === conversationId);
-  if (!value || !conversation) return null;
-  const message = {
-    text: value,
-    direction: "sent",
-    time: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
-  };
-  conversation.messages.push(message);
-  return message;
-}
-
-function focusSelectedConversation(list) {
-  const selectedButton = list.querySelector('.conversation[aria-current="true"]');
-  if (selectedButton) selectedButton.focus();
-}
-
-function focusAfterConversationSelection(list, backButton, isMobile) {
-  if (isMobile) {
-    backButton.focus();
-    return;
-  }
-  focusSelectedConversation(list);
-}
-
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { addContact, sendMessage, focusSelectedConversation, focusAfterConversationSelection };
-}
-
 if (typeof document !== "undefined") {
-  const shell = document.getElementById("app-shell");
   const list = document.getElementById("conversation-list");
   const messages = document.getElementById("messages");
   const chatName = document.getElementById("chat-name");
   const chatStatus = document.getElementById("chat-status");
   const chatAvatar = document.getElementById("chat-avatar");
-  const composer = document.getElementById("composer");
-  const input = document.getElementById("message-input");
-  const backButton = document.getElementById("back-button");
-  const openContactButton = document.getElementById("open-contact-button");
-  const contactDialog = document.getElementById("contact-dialog");
-  const contactForm = document.getElementById("contact-form");
-  const contactError = document.getElementById("contact-error");
 
   function initials(name) {
     return name.split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase();
@@ -102,13 +41,17 @@ if (typeof document !== "undefined") {
       name.textContent = conversation.name;
       const preview = document.createElement("span");
       preview.textContent = conversation.messages.at(-1)?.text ?? "";
-      copy.append(name, preview);
+      const meta = document.createElement("span");
+      meta.className = "conversation-meta";
+      const timestamp = document.createElement("time");
+      timestamp.textContent = conversation.listStatus ?? conversation.listTime ?? conversation.messages.at(-1)?.time ?? conversation.status;
+      if (conversation.listStatus) timestamp.className = "online-status";
+      meta.append(preview, timestamp);
+      copy.append(name, meta);
       button.append(avatar, copy);
       button.addEventListener("click", () => {
         selectedConversationId = conversation.id;
-        shell.classList.add("mobile-chat-open");
         render();
-        focusAfterConversationSelection(list, backButton, window.matchMedia("(max-width: 700px)").matches);
       });
       list.append(button);
     });
@@ -121,6 +64,10 @@ if (typeof document !== "undefined") {
     chatStatus.textContent = conversation.status;
     chatAvatar.textContent = initials(conversation.name);
     messages.replaceChildren();
+    const dateSeparator = document.createElement("div");
+    dateSeparator.className = "date-separator";
+    dateSeparator.textContent = "Hoje";
+    messages.append(dateSeparator);
     conversation.messages.forEach((message) => {
       const bubble = document.createElement("article");
       bubble.className = `message ${message.direction}`;
@@ -129,6 +76,13 @@ if (typeof document !== "undefined") {
       const time = document.createElement("time");
       time.textContent = message.time;
       bubble.append(text, time);
+      if (message.direction === "sent") {
+        const receipt = document.createElement("span");
+        receipt.className = "read-receipt";
+        receipt.setAttribute("aria-label", "Lida");
+        receipt.textContent = "✓✓";
+        time.append(" ", receipt);
+      }
       messages.append(bubble);
     });
     messages.scrollTop = messages.scrollHeight;
@@ -138,51 +92,6 @@ if (typeof document !== "undefined") {
     renderConversationList();
     renderChat();
   }
-
-  composer.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const message = sendMessage(conversations, selectedConversationId, input.value);
-    if (!message) return;
-    input.value = "";
-    render();
-    input.focus();
-  });
-
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      composer.requestSubmit();
-    }
-  });
-
-  backButton.addEventListener("click", () => {
-    shell.classList.remove("mobile-chat-open");
-    focusSelectedConversation(list);
-  });
-
-  openContactButton.addEventListener("click", () => {
-    contactError.textContent = "";
-    contactForm.reset();
-    contactDialog.showModal();
-    contactForm.elements.namedItem("name").focus();
-  });
-
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const contact = addContact(conversations, {
-      name: contactForm.elements.namedItem("name").value,
-      phone: contactForm.elements.namedItem("phone").value,
-      email: contactForm.elements.namedItem("email").value
-    });
-    if (!contact) {
-      contactError.textContent = "Preencha nome, telefone e e-mail.";
-      return;
-    }
-    renderConversationList();
-    contactDialog.close();
-  });
-
-  contactDialog.addEventListener("close", () => openContactButton.focus());
 
   render();
 }

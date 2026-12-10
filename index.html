@@ -13,44 +13,39 @@
       <header class="sidebar-header">
         <p class="eyebrow">Demonstração local</p>
         <h1>WhatsApp</h1>
-        <button class="contact-add-button" id="open-contact-button" type="button">Adicionar contato</button>
+        <button class="contact-add-button" id="open-contact-button" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0M19 8v6m-3-3h6"/></svg>
+          Adicionar contato
+        </button>
+        <label class="search-box">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input type="search" placeholder="Buscar conversa..." aria-label="Buscar conversa">
+        </label>
       </header>
       <nav class="conversation-list" id="conversation-list" aria-label="Lista de conversas"></nav>
     </aside>
     <section class="chat-panel" aria-label="Chat">
       <header class="chat-header">
-        <button class="back-button" id="back-button" type="button" aria-label="Voltar para conversas"><span aria-hidden="true">←</span></button>
         <span class="avatar" id="chat-avatar" aria-hidden="true"></span>
         <div class="chat-heading">
           <h2 id="chat-name"></h2>
           <p id="chat-status"></p>
         </div>
+        <div class="chat-actions">
+          <button type="button" aria-label="Buscar na conversa"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+          <button type="button" aria-label="Mais opções"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+        </div>
       </header>
       <div class="messages" id="messages" role="log" aria-live="polite"></div>
-      <form class="composer" id="composer">
+      <div class="composer">
         <label class="sr-only" for="message-input">Mensagem</label>
+        <button class="attachment-button" type="button" aria-label="Anexar arquivo">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 12.5 7.8-7.8a4 4 0 0 1 5.7 5.7l-9.9 9.9a6 6 0 0 1-8.5-8.5l9.2-9.2"/></svg>
+        </button>
         <textarea id="message-input" rows="1" placeholder="Digite uma mensagem" autocomplete="off"></textarea>
-        <button class="send-button" type="submit">Enviar</button>
-      </form>
+        <button class="send-button" type="button">Enviar</button>
+      </div>
     </section>
   </main>
-  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
-    <form class="contact-form" id="contact-form">
-      <header>
-        <h2 id="contact-dialog-title">Novo contato</h2>
-      </header>
-      <label for="contact-name">Nome</label>
-      <input id="contact-name" name="name" type="text" autocomplete="name" required>
-      <label for="contact-phone">Telefone</label>
-      <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required>
-      <label for="contact-email">E-mail</label>
-      <input id="contact-email" name="email" type="text" inputmode="email" autocomplete="email" required>
-      <p class="contact-error" id="contact-error" role="alert"></p>
-      <div class="contact-actions">
-        <button class="contact-cancel" type="button" onclick="this.closest('dialog').close()">Cancelar</button>
-        <button class="contact-submit" type="submit">Adicionar</button>
-      </div>
-    </form>
-  </dialog>
 </body>
 </html>
