@@ -14,6 +14,29 @@ const conversations = [
 ];
 let selectedConversationId = conversations[0].id;
 
+let nextContactId = 1;
+
+function addContact(items, values) {
+  const name = values.name.trim();
+  const phone = values.phone.trim();
+  const email = values.email.trim();
+  if (!name || !phone || !email) return null;
+  let id;
+  do {
+    id = `contact-${nextContactId++}`;
+  } while (items.some((item) => item.id === id));
+  const contact = {
+    id,
+    name,
+    phone,
+    email,
+    status: "novo contato",
+    messages: []
+  };
+  items.push(contact);
+  return contact;
+}
+
 function sendMessage(items, conversationId, text) {
   const value = text.trim();
   const conversation = items.find((item) => item.id === conversationId);
@@ -41,7 +64,7 @@ function focusAfterConversationSelection(list, backButton, isMobile) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { sendMessage, focusSelectedConversation, focusAfterConversationSelection };
+  module.exports = { addContact, sendMessage, focusSelectedConversation, focusAfterConversationSelection };
 }
 
 if (typeof document !== "undefined") {
@@ -54,6 +77,10 @@ if (typeof document !== "undefined") {
   const composer = document.getElementById("composer");
   const input = document.getElementById("message-input");
   const backButton = document.getElementById("back-button");
+  const openContactButton = document.getElementById("open-contact-button");
+  const contactDialog = document.getElementById("contact-dialog");
+  const contactForm = document.getElementById("contact-form");
+  const contactError = document.getElementById("contact-error");
 
   function initials(name) {
     return name.split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase();
@@ -132,6 +159,30 @@ if (typeof document !== "undefined") {
     shell.classList.remove("mobile-chat-open");
     focusSelectedConversation(list);
   });
+
+  openContactButton.addEventListener("click", () => {
+    contactError.textContent = "";
+    contactForm.reset();
+    contactDialog.showModal();
+    contactForm.elements.namedItem("name").focus();
+  });
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const contact = addContact(conversations, {
+      name: contactForm.elements.namedItem("name").value,
+      phone: contactForm.elements.namedItem("phone").value,
+      email: contactForm.elements.namedItem("email").value
+    });
+    if (!contact) {
+      contactError.textContent = "Preencha nome, telefone e e-mail.";
+      return;
+    }
+    renderConversationList();
+    contactDialog.close();
+  });
+
+  contactDialog.addEventListener("close", () => openContactButton.focus());
 
   render();
 }

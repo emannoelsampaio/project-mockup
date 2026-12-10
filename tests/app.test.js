@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const { sendMessage, focusSelectedConversation, focusAfterConversationSelection } = require("../app.js");
+const { addContact, sendMessage, focusSelectedConversation, focusAfterConversationSelection } = require("../app.js");
 
 test("adds a non-empty message without removing chat history", () => {
   const conversations = [{ id: "a", messages: [{ text: "anterior" }] }, { id: "b", messages: [] }];
@@ -16,6 +16,21 @@ test("ignores an empty message", () => {
   const conversations = [{ id: "a", messages: [] }];
   assert.equal(sendMessage(conversations, "a", "   "), null);
   assert.equal(conversations[0].messages.length, 0);
+});
+
+test("adds a contact with trimmed name, phone, and email", () => {
+  const items = [];
+  const contact = addContact(items, { name: " Ana ", phone: " 555 ", email: " ana@example.com " });
+  assert.equal(contact.name, "Ana");
+  assert.equal(contact.phone, "555");
+  assert.equal(contact.email, "ana@example.com");
+  assert.deepEqual(items, [contact]);
+});
+
+test("does not add a contact with a blank field", () => {
+  const items = [];
+  assert.equal(addContact(items, { name: " ", phone: "555", email: "ana@example.com" }), null);
+  assert.deepEqual(items, []);
 });
 
 test("restores focus to the selected conversation button", () => {
