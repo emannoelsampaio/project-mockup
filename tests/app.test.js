@@ -72,3 +72,10 @@ test("avoids green remnants and horizontal overflow on narrow viewports", () => 
   assert.match(styles, /\.composer\s*\{[^}]*background:\s*#f7faff;/);
   assert.doesNotMatch(styles, /min-width:\s*320px/);
 });
+
+test("styles the contact dialog for focus, overlay, and narrow viewports", () => {
+  const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
+  assert.match(styles, /\.contact-dialog::backdrop\s*\{[^}]*backdrop-filter:\s*blur/);
+  assert.match(styles, /\.contact-dialog input:focus-visible\s*\{/);
+  assert.match(styles, /@media \(max-width: 480px\)/);
+});
