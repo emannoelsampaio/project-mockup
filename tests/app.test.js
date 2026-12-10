@@ -1,63 +1,36 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const { addContact, sendMessage, focusSelectedConversation, focusAfterConversationSelection } = require("../app.js");
 
-test("adds a non-empty message without removing chat history", () => {
-  const conversations = [{ id: "a", messages: [{ text: "anterior" }] }, { id: "b", messages: [] }];
-  const message = sendMessage(conversations, "a", " nova mensagem ");
-  assert.equal(message.text, "nova mensagem");
-  assert.equal(message.direction, "sent");
-  assert.deepEqual(conversations[0].messages.map((item) => item.text), ["anterior", "nova mensagem"]);
-  assert.equal(conversations[1].messages.length, 0);
+test("keeps message and contact controls presentation-only", () => {
+  const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
+  const html = fs.readFileSync(require.resolve("../index.html"), "utf8");
+  assert.doesNotMatch(app, /function (?:addContact|sendMessage)\b/);
+  assert.doesNotMatch(app, /\b(?:addContact|sendMessage)\(/);
+  assert.match(html, /<button class="contact-add-button"[^>]*type="button"/);
+  assert.match(html, /<button class="send-button" type="button">Enviar<\/button>/);
+  assert.doesNotMatch(html, /<dialog\b|<form\b/);
 });
 
-test("ignores an empty message", () => {
-  const conversations = [{ id: "a", messages: [] }];
-  assert.equal(sendMessage(conversations, "a", "   "), null);
-  assert.equal(conversations[0].messages.length, 0);
-});
-
-test("adds a contact with trimmed name, phone, and email", () => {
-  const items = [];
-  const contact = addContact(items, { name: " Ana ", phone: " 555 ", email: " ana@example.com " });
-  assert.equal(contact.name, "Ana");
-  assert.equal(contact.phone, "555");
-  assert.equal(contact.email, "ana@example.com");
-  assert.deepEqual(items, [contact]);
-});
-
-test("does not add a contact with a blank field", () => {
-  const items = [];
-  assert.equal(addContact(items, { name: " ", phone: "555", email: "ana@example.com" }), null);
-  assert.deepEqual(items, []);
-});
-
-test("restores focus to the selected conversation button", () => {
-  let focused = false;
-  focusSelectedConversation({ querySelector: () => ({ focus: () => { focused = true; } }) });
-  assert.equal(focused, true);
-});
-
-test("focuses the visible back control after selecting a conversation on mobile", () => {
-  let backButtonFocused = false;
-  const backButton = { focus: () => { backButtonFocused = true; } };
-  focusAfterConversationSelection({}, backButton, true);
-  assert.equal(backButtonFocused, true);
-});
-
-test("keeps focus on the selected conversation on wider screens", () => {
-  let focused = false;
-  const list = { querySelector: () => ({ focus: () => { focused = true; } }) };
-  focusAfterConversationSelection(list, {}, false);
-  assert.equal(focused, true);
-});
-
-test("uses a blue palette and a full-width WhatsApp container", () => {
+test("uses a green palette and a full-width WhatsApp container", () => {
   const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
-  assert.match(styles, /--brand-primary:\s*#1769aa;/);
-  assert.doesNotMatch(styles, /--green\b/);
+  assert.match(styles, /--brand-primary:\s*#128c7e;/);
   assert.match(styles, /\.app-shell\s*\{[^}]*\bwidth:\s*100%;/);
+  assert.match(styles, /\.sidebar-header h1\s*\{[^}]*font-family:\s*Georgia,\s*"Times New Roman",\s*serif;/);
+});
+
+test("includes the conversation search, action icons, and attachment control", () => {
+  const html = fs.readFileSync(require.resolve("../index.html"), "utf8");
+  assert.match(html, /placeholder="Buscar conversa\.\.\."/);
+  assert.match(html, /aria-label="Buscar na conversa"/);
+  assert.match(html, /aria-label="Mais opções"/);
+  assert.match(html, /aria-label="Anexar arquivo"/);
+});
+
+test("renders the date separator and read receipt for sent messages", () => {
+  const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
+  assert.match(app, /dateSeparator\.textContent = "Hoje"/);
+  assert.match(app, /receipt\.textContent = "✓✓"/);
 });
 
 test("fills the viewport and lets the conversation list use remaining height", () => {
@@ -73,9 +46,29 @@ test("avoids green remnants and horizontal overflow on narrow viewports", () => 
   assert.doesNotMatch(styles, /min-width:\s*320px/);
 });
 
-test("styles the contact dialog for focus, overlay, and narrow viewports", () => {
+test("keeps both regions visible side by side at narrow widths", () => {
   const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
-  assert.match(styles, /\.contact-dialog::backdrop\s*\{[^}]*backdrop-filter:\s*blur/);
-  assert.match(styles, /\.contact-dialog input:focus-visible\s*\{/);
-  assert.match(styles, /@media \(max-width: 480px\)/);
+  const html = fs.readFileSync(require.resolve("../index.html"), "utf8");
+  const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
+  assert.match(styles, /grid-template-columns:\s*minmax\(160px,\s*45%\)\s*minmax\(0,\s*1fr\)/);
+  assert.match(styles, /@media \(max-width: 400px\)/);
+  assert.match(styles, /@media \(max-width: 400px\) \{[\s\S]*?\.contact-add-button \{[^}]*width: 100%;[^}]*min-width: 0;[^}]*justify-content: center;/);
+  assert.doesNotMatch(styles, /\.chat-panel\s*\{\s*display:\s*none/);
+  assert.doesNotMatch(styles, /back-button/);
+  assert.doesNotMatch(html, /back-button|Voltar para conversas/);
+  assert.doesNotMatch(app, /backButton|focusAfterConversationSelection|mobile-chat-open/);
+});
+
+test("shows the requested conversation list time and online status", () => {
+  const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
+  const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
+  assert.match(app, /listTime: "13:45"/);
+  assert.match(app, /listStatus: "OnLine"/);
+  assert.match(app, /if \(conversation\.listStatus\) timestamp\.className = "online-status"/);
+  assert.match(styles, /\.conversation-meta \.online-status \{ color: #128c7e; font-weight: 700; \}/);
+});
+
+test("uses a light green background for sent messages", () => {
+  const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
+  assert.match(styles, /\.message\.sent\s*\{[^}]*background:\s*#d9f3e5;/);
 });
