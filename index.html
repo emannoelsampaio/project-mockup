@@ -13,6 +13,7 @@
       <header class="sidebar-header">
         <p class="eyebrow">Demonstração local</p>
         <h1>WhatsApp</h1>
+        <button class="contact-add-button" id="open-contact-button" type="button">Adicionar contato</button>
       </header>
       <nav class="conversation-list" id="conversation-list" aria-label="Lista de conversas"></nav>
     </aside>
@@ -33,5 +34,23 @@
       </form>
     </section>
   </main>
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+    <form class="contact-form" id="contact-form">
+      <header>
+        <h2 id="contact-dialog-title">Novo contato</h2>
+      </header>
+      <label for="contact-name">Nome</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" required>
+      <label for="contact-phone">Telefone</label>
+      <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="contact-email">E-mail</label>
+      <input id="contact-email" name="email" type="text" inputmode="email" autocomplete="email" required>
+      <p class="contact-error" id="contact-error" role="alert"></p>
+      <div class="contact-actions">
+        <button class="contact-cancel" type="button" onclick="this.closest('dialog').close()">Cancelar</button>
+        <button class="contact-submit" type="submit">Adicionar</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
