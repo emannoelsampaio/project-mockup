@@ -15,7 +15,7 @@ test("keeps message and contact controls presentation-only", () => {
 test("keeps unconfirmed contacts visible without opening or inventing message history", () => {
   const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
   assert.match(app, /button\.disabled = conversation\.id !== selectedConversationId;/);
-  assert.doesNotMatch(app, /A apresentação ficou pronta|Vou revisar agora|Vamos tomar um café esta semana|Combinado! ☕/);
+  assert.doesNotMatch(app, /A apresentação ficou pronta|Vamos tomar um café esta semana|Combinado! ☕/);
 });
 
 test("uses a green palette and a full-width WhatsApp container", () => {
@@ -27,7 +27,7 @@ test("uses a green palette and a full-width WhatsApp container", () => {
 
 test("includes the conversation search, action icons, and attachment control", () => {
   const html = fs.readFileSync(require.resolve("../index.html"), "utf8");
-  assert.match(html, /placeholder="Buscar conversa\.\.\."/);
+  assert.match(html, /placeholder="Buscar conversas"/);
   assert.match(html, /aria-label="Buscar na conversa"/);
   assert.match(html, /aria-label="Mais opções"/);
   assert.match(html, /aria-label="Anexar arquivo"/);
@@ -52,11 +52,12 @@ test("avoids green remnants and horizontal overflow on narrow viewports", () => 
   assert.doesNotMatch(styles, /min-width:\s*320px/);
 });
 
-test("keeps both regions visible side by side at narrow widths", () => {
+test("keeps all three regions in explicit columns at narrow widths", () => {
   const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
   const html = fs.readFileSync(require.resolve("../index.html"), "utf8");
   const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
-  assert.match(styles, /grid-template-columns:\s*minmax\(160px,\s*45%\)\s*minmax\(0,\s*1fr\)/);
+  assert.match(styles, /grid-template-columns:\s*minmax\(160px,\s*45%\)\s*minmax\(360px,\s*1fr\)\s*220px/);
+  assert.match(styles, /@media \(max-width: 799px\) \{\s*#app-shell \{[^}]*overflow-x: auto;/);
   assert.match(styles, /@media \(max-width: 400px\)/);
   assert.match(styles, /@media \(max-width: 400px\) \{[\s\S]*?\.contact-add-button \{[^}]*width: 100%;[^}]*min-width: 0;[^}]*justify-content: center;/);
   assert.doesNotMatch(styles, /\.chat-panel\s*\{\s*display:\s*none/);
@@ -69,7 +70,7 @@ test("shows the requested conversation list time and online status", () => {
   const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
   const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
   assert.match(app, /listTime: "13:45"/);
-  assert.match(app, /id: "leo", name: "Leo Martins" \}/);
+  assert.match(app, /id: "leo", name: "Leo Martins", listTime: "Ontem"/);
   assert.match(app, /if \(conversation\.listStatus\) timestamp\.className = "online-status"/);
   assert.match(styles, /\.conversation-meta \.online-status \{ color: #128c7e; font-weight: 700; \}/);
 });
@@ -84,6 +85,23 @@ test("matches Maya's conversation content and reference proportions", () => {
   const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
   assert.match(app, /id: "maya", name: "Maya Costa"/);
   assert.match(app, /text: "Foi ótimo, obrigado 😄"/);
-  assert.match(styles, /grid-template-columns: 264px minmax\(0, 1fr\)/);
+  assert.match(styles, /grid-template-columns: 264px minmax\(0, 1fr\) 264px/);
   assert.match(styles, /background-image: none;/);
+});
+
+test("renders the three-column demo and the requested conversation details", () => {
+  const html = fs.readFileSync(require.resolve("../index.html"), "utf8");
+  const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
+  const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
+  assert.match(html, /DEMONSTRAÇÃO LOCAL/);
+  assert.match(html, /Buscar conversas/);
+  assert.match(html, /Mídia e documentos[\s\S]*12 Itens/);
+  assert.match(html, /\(55\) 11 99842-1024/);
+  assert.match(html, /Product Designer • Disponível para café ☕/);
+  assert.match(html, /Tudo ótimo por aqui![\s\S]*Vamos marcar um café\?[\s\S]*Já ouço o áudio/);
+  assert.match(app, /time: "14:20"/);
+  assert.match(app, /time: "14:21"/);
+  assert.match(app, /time: "14:22"/);
+  assert.match(app, /Maya Costa\\nOi! Como foi o seu dia\\?/);
+  assert.match(styles, /grid-template-columns: minmax\(220px, 25%\) minmax\(360px, 1fr\) minmax\(220px, 25%\)/);
 });

@@ -1,10 +1,12 @@
 const conversations = [
-  { id: "maya", name: "Maya Costa", status: "online", messages: [
-    { text: "Oi! Como foi o seu dia?", direction: "received", time: "14:20" },
+  { id: "maya", name: "Maya Costa", status: "online", preview: "Foi ótimo, obrigado 😄", unread: "•", messages: [
+    { text: "Oi! Como foi o seu dia?\n♥ 1", direction: "received", time: "14:20" },
+    { text: "▶  ▁▃▆▄▂  0:14", direction: "received", time: "14:21" },
+    { text: "Maya Costa\nOi! Como foi o seu dia?", direction: "sent", time: "14:22" },
     { text: "Foi ótimo, obrigado 😄", direction: "sent", time: "14:22" }
   ] },
-  { id: "equipe", name: "Equipe de projeto", listTime: "13:45" },
-  { id: "leo", name: "Leo Martins" }
+  { id: "equipe", name: "Equipe de projeto", listTime: "13:45", preview: "Vou revisar agora", unread: "2" },
+  { id: "leo", name: "Leo Martins", listTime: "Ontem", preview: "Combinado!" }
 ];
 const selectedConversationId = conversations[0].id;
 
@@ -35,12 +37,18 @@ if (typeof document !== "undefined") {
       const name = document.createElement("strong");
       name.textContent = conversation.name;
       const preview = document.createElement("span");
-      preview.textContent = conversation.messages?.at(-1)?.text ?? "";
+      preview.textContent = conversation.preview ?? conversation.messages?.at(-1)?.text ?? "";
       const meta = document.createElement("span");
       meta.className = "conversation-meta";
       const timestamp = document.createElement("time");
       const timestampText = conversation.listStatus ?? conversation.listTime ?? conversation.messages?.at(-1)?.time ?? conversation.status;
       meta.append(preview);
+      if (conversation.unread) {
+        const unread = document.createElement("span");
+        unread.className = "unread-count";
+        unread.textContent = conversation.unread;
+        meta.append(unread);
+      }
       if (timestampText) {
         timestamp.textContent = timestampText;
         if (conversation.listStatus) timestamp.className = "online-status";

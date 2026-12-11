@@ -8,19 +8,30 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <header class="demo-header">
+    <span>DEMONSTRAÇÃO LOCAL</span>
+    <strong>WhatsApp</strong>
+  </header>
   <main class="app-shell" id="app-shell">
     <aside class="sidebar" aria-label="Conversas">
       <header class="sidebar-header">
-        <p class="eyebrow">Demonstração local</p>
-        <h1>WhatsApp</h1>
-        <button class="contact-add-button" id="open-contact-button" type="button">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0M19 8v6m-3-3h6"/></svg>
-          Adicionar contato
-        </button>
+        <button class="contact-add-button" id="open-contact-button" type="button">＋ Adicionar contato</button>
+        <div class="status-strip" aria-label="Status">
+          <div class="status-item"><span class="status-add">+</span><span>Meu status</span></div>
+          <div class="status-item"><span class="avatar">MC</span><span>Maya</span></div>
+          <div class="status-item"><span class="avatar">ED</span><span>Equipe</span></div>
+          <div class="status-item"><span class="avatar">LM</span><span>Leo</span></div>
+        </div>
         <label class="search-box">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-          <input type="search" placeholder="Buscar conversa..." aria-label="Buscar conversa">
+          <span class="sr-only">Buscar conversas</span>
+          <input type="search" placeholder="Buscar conversas" aria-label="Buscar conversas">
         </label>
+        <nav class="filter-tabs" aria-label="Filtros de conversas">
+          <button type="button">Todas</button>
+          <button type="button">Não lidas</button>
+          <button type="button">Grupos</button>
+        </nav>
       </header>
       <nav class="conversation-list" id="conversation-list" aria-label="Lista de conversas"></nav>
     </aside>
@@ -36,7 +47,14 @@
           <button type="button" aria-label="Mais opções"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
         </div>
       </header>
+      <div class="crypto-notice">As mensagens e chamadas são protegidas com a criptografia de ponta a ponta.</div>
       <div class="messages" id="messages" role="log" aria-live="polite"></div>
+      <div class="typing-indicator"><span>•••</span> Maya está digitando…</div>
+      <div class="quick-replies" aria-label="Respostas rápidas">
+        <button type="button">Tudo ótimo por aqui!</button>
+        <button type="button">Vamos marcar um café?</button>
+        <button type="button">Já ouço o áudio</button>
+      </div>
       <div class="composer">
         <label class="sr-only" for="message-input">Mensagem</label>
         <button class="attachment-button" type="button" aria-label="Anexar arquivo">
@@ -46,6 +64,35 @@
         <button class="send-button" type="button">Enviar</button>
       </div>
     </section>
+    <aside class="profile-panel" aria-label="Perfil e informações da conversa">
+      <section class="profile-card">
+        <div class="profile-avatar">MC</div>
+        <h2>Maya Costa</h2>
+        <p>(55) 11 99842-1024</p>
+        <p class="profile-description">Product Designer • Disponível para café ☕</p>
+        <div class="profile-actions">
+          <button type="button">Silenciar</button>
+          <button type="button">Mídia</button>
+          <button type="button">Favoritas</button>
+        </div>
+      </section>
+      <section class="summary-card">
+        <h2>✧ Resumo inteligente</h2>
+        <p>Maya perguntou como foi o seu dia e enviou um áudio de 14s. Tom leve e positivo.</p>
+      </section>
+      <section class="media-card">
+        <header class="media-heading">
+          <h2>Mídia e documentos</h2>
+          <span>12 Itens</span>
+        </header>
+        <div class="media-thumbnails" aria-label="Miniaturas de mídia">
+          <span aria-label="Imagem">▧</span>
+          <span aria-label="Documento">▤</span>
+          <span aria-label="Imagem">▧</span>
+          <span>+9</span>
+        </div>
+      </section>
+    </aside>
   </main>
 </body>
 </html>
