@@ -2,6 +2,23 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
+test("renders the Orkut home layout", () => {
+  const html = fs.readFileSync(require.resolve("../index.html"), "utf8");
+  const styles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
+  assert.match(html, /id="orkut-page"/);
+  assert.match(html, /Início[\s\S]*Perfil[\s\S]*Scraps[\s\S]*Comunidades[\s\S]*Aplicativos[\s\S]*Menu[\s\S]*Sair/);
+  assert.match(html, /Clique para deixar um recado para seus amigos, para postar uma foto, vídeo e mais\./);
+  assert.match(html, /Postar[\s\S]*Cancelar/);
+  assert.match(html, /Atualizações de: todos[\s\S]*Sem atualizações[\s\S]*mostrar mais/);
+  assert.match(html, /Visitantes recentes[\s\S]*amigos \(0\)[\s\S]*buscar amigos/);
+  assert.match(html, /Uma local, por ex\. Nova Iorque/);
+  assert.match(html, /Uma instituição de ensino, por ex\. Harvard/);
+  assert.match(html, /Uma pessoa, por ex\. Adriana Lima/);
+  assert.match(html, /techTudo\.com\.br/);
+  assert.match(styles, /#orkut-page \{[^}]*background: #e5e5e5/);
+  assert.match(styles, /\.orkut-header \{[^}]*background: #d4e4f5/);
+});
+
 test("keeps message and contact controls presentation-only", () => {
   const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
   const html = fs.readFileSync(require.resolve("../index.html"), "utf8");
