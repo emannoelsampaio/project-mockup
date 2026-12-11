@@ -7,6 +7,52 @@
   --shadow: 0 12px 40px #17314a20;
   font-family: Arial, sans-serif;
 }
+#orkut-page { position: fixed; z-index: 10000; inset: 0; overflow-y: auto; background: #e5e5e5; color: #333; font: 12px Arial, sans-serif; }
+#orkut-page + .demo-header, #orkut-page + .demo-header + #app-shell { display: none; }
+#orkut-page a { color: #245c98; text-decoration: none; }
+.orkut-header { display: flex; min-height: 72px; align-items: center; gap: 20px; padding: 8px 10px; border-bottom: 1px solid #b5cce4; background: #d4e4f5; }
+.orkut-logo { flex: 0 0 auto; color: #d21c78 !important; font-size: 36px; font-weight: 700; letter-spacing: -3px; }
+.orkut-nav { display: flex; flex-wrap: wrap; gap: 5px; }
+.orkut-nav a { padding: 6px 9px; border: 1px solid #a9c5e5; border-radius: 4px; background: linear-gradient(#a8c9ef, #7ea8db); color: #fff !important; font-size: 11px; }
+.orkut-layout { display: grid; grid-template-columns: 145px minmax(280px, 1fr) 240px; gap: 8px; padding: 8px 10px 24px; }
+.orkut-left, .orkut-center, .orkut-right { min-width: 0; }
+.orkut-left { align-self: start; padding: 6px; border: 1px solid #c8d4e0; background: #fff; }
+.orkut-avatar { height: 145px; border: 1px solid #ccd8e5; background: radial-gradient(ellipse at 50% 31%, #7385a0 0 18%, transparent 19%), radial-gradient(ellipse at 50% 105%, #7385a0 0 45%, transparent 46%), linear-gradient(#fff, #d5e4f2); }
+.orkut-status { margin: 10px 2px; color: #347b42; }
+.orkut-personal { display: grid; gap: 0; }
+.orkut-personal a { padding: 6px 3px; border-bottom: 1px solid #edf0f3; color: #31577a !important; }
+.orkut-center { align-self: start; }
+.orkut-compose { padding: 12px; border: 1px solid #cbd4dd; background: #fff; }
+.orkut-compose p { margin: 0 0 10px; }
+.orkut-compose-actions { display: flex; gap: 6px; }
+.orkut-compose button, .orkut-view-controls button { padding: 3px 9px; border: 1px solid #c0c6ce; border-radius: 3px; background: linear-gradient(#fff, #e6e6e6); color: #333; }
+.orkut-updates { min-height: 150px; margin-top: 8px; border: 1px solid #cbd4dd; background: #fff; }
+.orkut-updates header { display: flex; align-items: center; justify-content: space-between; padding: 8px; }
+.orkut-updates h1, .orkut-right h2 { margin: 0; font-size: 13px; font-weight: 400; }
+.orkut-view-controls { display: flex; gap: 3px; }
+.orkut-view-controls button { padding: 2px 5px; }
+.orkut-empty { min-height: 65px; margin: 0; padding: 14px; color: #777; text-align: center; }
+.orkut-show-more { display: block; padding: 9px; border-top: 1px solid #e4e8ec; background: #f4f4f4; text-align: center; }
+.orkut-right section { margin-bottom: 8px; padding: 10px 8px; border: 1px solid #cbd4dd; background: #fff; }
+.orkut-right h2 { margin-bottom: 7px; }
+.orkut-right p { margin: 0; }
+.orkut-right input { width: 100%; padding: 5px; border: 1px solid #cbd4dd; }
+.orkut-right ul { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.orkut-right li { display: flex; gap: 8px; align-items: center; color: #555; }
+.idea-icon { display: grid; flex: 0 0 28px; height: 24px; place-items: center; border: 1px solid #d2bd86; background: #f4e7bd; color: #5b6d84; font-size: 17px; }
+.orkut-footer { position: fixed; z-index: 1; bottom: 38px; left: 50%; padding: 8px 15px; transform: translateX(-50%); border-radius: 20px; background: #333; color: #fff; font-size: 13px; font-weight: 700; }
+@media (max-width: 760px) {
+  .orkut-header { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .orkut-nav { gap: 4px; }
+  .orkut-layout { grid-template-columns: 125px minmax(260px, 1fr) 210px; padding-inline: 6px; }
+  .orkut-left { padding: 4px; }
+  .orkut-right { font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .orkut-header { padding: 8px; }
+  .orkut-layout { grid-template-columns: 115px minmax(250px, 1fr) 195px; gap: 5px; }
+  .orkut-footer { bottom: 12px; }
+}
 * { box-sizing: border-box; }
 html body { display: flex; min-height: 100dvh; flex-direction: column; overflow: hidden; background: #e9edf8; }
 :root { --brand-primary: #123b91; }

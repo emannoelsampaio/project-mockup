@@ -3,11 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conversas — WhatsApp</title>
+  <title>orkut</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div id="orkut-page" class="orkut-page">
+    <header class="orkut-header">
+      <a class="orkut-logo" href="#" aria-label="orkut">orkut</a>
+      <nav class="orkut-nav" aria-label="Navegação principal">
+        <a href="#">Início</a>
+        <a href="#">Perfil</a>
+        <a href="#">Scraps</a>
+        <a href="#">Comunidades</a>
+        <a href="#">Aplicativos</a>
+        <a href="#">Menu</a>
+        <a href="#">Sair</a>
+      </nav>
+    </header>
+    <main class="orkut-layout">
+      <aside class="orkut-left" aria-label="Navegação pessoal">
+        <div class="orkut-avatar" role="img" aria-label="Avatar azul"></div>
+        <p class="orkut-status">● disponível</p>
+        <nav class="orkut-personal" aria-label="Atalhos pessoais">
+          <a href="#">perfil</a>
+          <a href="#">scraps</a>
+          <a href="#">fotos</a>
+          <a href="#">vídeos</a>
+          <a href="#">depoimentos</a>
+          <a href="#">aniversários</a>
+        </nav>
+      </aside>
+      <section class="orkut-center" aria-label="Atualizações">
+        <section class="orkut-compose" aria-label="Postar atualização">
+          <p>Clique para deixar um recado para seus amigos, para postar uma foto, vídeo e mais.</p>
+          <div class="orkut-compose-actions">
+            <button type="button">Postar</button>
+            <button type="button">Cancelar</button>
+          </div>
+        </section>
+        <section class="orkut-updates">
+          <header>
+            <h1>Atualizações de: todos</h1>
+            <div class="orkut-view-controls" aria-label="Opções de visualização">
+              <button type="button" aria-label="Visualização em lista">▦</button>
+              <button type="button" aria-label="Visualização em grade">▤</button>
+            </div>
+          </header>
+          <p class="orkut-empty">Sem atualizações</p>
+          <a class="orkut-show-more" href="#">◉ mostrar mais</a>
+        </section>
+      </section>
+      <aside class="orkut-right" aria-label="Informações sociais">
+        <section>
+          <h2>Visitantes recentes</h2>
+          <p>Você desbloqueou este recurso.</p>
+        </section>
+        <section>
+          <h2>amigos (0)</h2>
+          <input type="search" placeholder="buscar amigos" aria-label="buscar amigos">
+        </section>
+        <section>
+          <h2>outras ideias</h2>
+          <ul>
+            <li><span class="idea-icon" aria-hidden="true">⌖</span> Uma local, por ex. Nova Iorque</li>
+            <li><span class="idea-icon" aria-hidden="true">▣</span> Uma instituição de ensino, por ex. Harvard</li>
+            <li><span class="idea-icon" aria-hidden="true">▧</span> Uma pessoa, por ex. Adriana Lima</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+    <footer class="orkut-footer">techTudo.com.br</footer>
+  </div>
   <header class="demo-header">
     <span>DEMONSTRAÇÃO LOCAL</span>
     <strong>WhatsApp</strong>
