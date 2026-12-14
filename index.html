@@ -37,12 +37,16 @@
       <section class="orkut-center" aria-label="Atualizações">
         <section class="orkut-compose" aria-label="Postar atualização">
           <p>Clique para deixar um recado para seus amigos, para postar uma foto, vídeo e mais.</p>
+          <label class="sr-only" for="update-text">Escreva sua atualização</label>
+          <textarea id="update-text" rows="3" maxlength="2000" placeholder="Escreva sua atualização" aria-describedby="compose-status"></textarea>
           <div class="orkut-compose-actions">
-            <button type="button">Postar</button>
-            <button type="button">Cancelar</button>
+            <button id="post-update" type="button">Postar</button>
+            <button id="cancel-update" type="button">Cancelar</button>
           </div>
+          <p id="compose-status" class="orkut-status-message" role="status" aria-live="polite"></p>
         </section>
-        <section class="orkut-updates">
+        <section class="orkut-updates" aria-busy="true">
+          <p id="updates-status" class="orkut-status-message" role="status" aria-live="polite">Carregando atualizações…</p>
           <header>
             <h1>Atualizações de: todos</h1>
             <div class="orkut-view-controls" aria-label="Opções de visualização">
@@ -50,7 +54,8 @@
               <button type="button" aria-label="Visualização em grade">▤</button>
             </div>
           </header>
-          <p class="orkut-empty">Sem atualizações</p>
+          <p class="orkut-empty" hidden>Sem atualizações</p>
+          <ul id="updates-list" class="orkut-updates-list" aria-label="Lista de atualizações"></ul>
           <a class="orkut-show-more" href="#">◉ mostrar mais</a>
         </section>
       </section>
@@ -59,9 +64,11 @@
           <h2>Visitantes recentes</h2>
           <p>Você desbloqueou este recurso.</p>
         </section>
-        <section>
-          <h2>amigos (0)</h2>
-          <input type="search" placeholder="buscar amigos" aria-label="buscar amigos">
+        <section aria-busy="true">
+          <h2 id="friends-heading">amigos (0)</h2>
+          <input id="friends-search" type="search" placeholder="buscar amigos" aria-label="buscar amigos">
+          <p id="friends-status" class="orkut-status-message" role="status" aria-live="polite">Carregando amigos…</p>
+          <ul id="friends-list" class="orkut-friends-list" aria-label="Lista de amigos"></ul>
         </section>
         <section>
           <h2>outras ideias</h2>
